@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order Up is a kitchen-themed task board for college tech clubs where tasks are orders, members are chefs, and completed work is served.">
+  <title>Order Up — Kitchen Ticket Task Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='35' width='40' height='5' rx='2' fill='%23c99335'/%3E%3Cpath d='M10 34C10 24 16 18 24 18s14 6 14 16H10Z' fill='%23e6b655' stroke='%238a5f18' stroke-width='2'/%3E%3Crect x='21' y='12' width='6' height='6' rx='1' fill='%23a87620'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="kitchen-shell">
+    <!-- Top Stainless-Steel Ticket Rail Header -->
+    <header class="rail-header">
+      <div class="rivet rivet-tl" aria-hidden="true"></div>
+      <div class="rivet rivet-tr" aria-hidden="true"></div>
+      <div class="rivet rivet-bl" aria-hidden="true"></div>
+      <div class="rivet rivet-br" aria-hidden="true"></div>
+
+       <div class="header-inner">
+        <div class="brand-group">
+          <svg class="service-bell" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+            <rect x="6" y="34" width="36" height="5" rx="2" fill="#2b2114" />
+            <rect x="4" y="36" width="40" height="4" rx="2" fill="#c99335" />
+            <path d="M10 34C10 24.5 16.3 18 24 18C31.7 18 38 24.5 38 34H10Z" fill="#e6b655" stroke="#8a5f18" stroke-width="1.5" />
+            <path d="M15 31C16 25.5 19 22 23 21" fill="none" stroke="#fff3cf" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+            <rect x="21.5" y="13" width="5" height="5" rx="1" fill="#a87620" />
+            <ellipse cx="24" cy="12" rx="6" ry="2.2" fill="#f3cb72" stroke="#8a5f18" stroke-width="1.2" />
+            <path d="M11 10L8 7M37 10L40 7M24 6V3" stroke="#f0c766" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+          <div>
+            <h1 class="brand-title">ORDER UP<span class="brand-bang">!</span></h1>
+            <p class="brand-subtitle">TECH CLUB EVENT KITCHEN · TICKET RAIL</p>
+          </div>
+        </div>
+
+         <!-- Event Weather Ticket (Open-Meteo API) -->
+        <aside class="weather-ticket" id="weatherTicket" aria-label="Event day weather forecast">
+          <div class="ticket-pin" aria-hidden="true"></div>
+          <div class="weather-top">
+            <span class="weather-label">WEATHER TICKET</span>
+            <select id="weatherLocation" class="weather-select" aria-label="Select event city">
+              <option value="vellore">Vellore</option>
+              <option value="chennai">Chennai</option>
+              <option value="bengaluru">Bengaluru</option>
+            </select>
+          </div>
+          <div class="weather-body" id="weatherBody" aria-live="polite">
+            <p class="weather-loading">Checking sky conditions…</p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="kitchen-main">
+      <!-- Live Kitchen Summary Bar -->
+      <section class="summary-strip" aria-label="Kitchen summary counters">
+        <div class="tally-group">
+          <div class="tally-box">
+            <span class="tally-value" id="statTotal">0</span>
+            <span class="tally-label">TOTAL ORDERS</span>
+          </div>
+          <div class="tally-divider" aria-hidden="true"></div>
+          <div class="tally-box">
+            <span class="tally-value tally-amber" id="statPending">0</span>
+            <span class="tally-label">PENDING</span>
+          </div>
+          <div class="tally-divider" aria-hidden="true"></div>
+          <div class="tally-box">
+            <span class="tally-value tally-green" id="statServed">0</span>
+            <span class="tally-label">SERVED</span>
+          </div>
+          <div class="tally-divider" aria-hidden="true"></div>
+          <div class="tally-box">
+            <span class="tally-value tally-red" id="statOverdue">0</span>
+            <span class="tally-label">OVERDUE</span>
+          </div>
+        </div>
+        <div class="chef-load-group">
+          <span class="chef-load-label">ON THE LINE:</span>
+          <div class="chef-chips" id="chefChips" aria-label="Order count per chef"></div>
+        </div>
+      </section>
+
+      <!-- Search, Filters & New Order Controls -->
+      <section class="toolbar" aria-label="Filter orders and create new order">
+        <div class="toolbar-filters">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="13.5" y1="13.5" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="control-input"
+              placeholder="Search #ticket, task, or chef…"
+              aria-label="Search orders"
+            >
+          </div>
+          <select id="filterChef" class="control-select" aria-label="Filter by chef">
+            <option value="all">All Chefs</option>
+          </select>
+          <select id="filterPriority" class="control-select" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="rush">Rush</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low (Prep)</option>
+          </select>
+          <button type="button" id="clearFiltersBtn" class="btn-ghost" hidden>
+            Clear Filters
+          </button>
+        </div>
+
+        <button type="button" id="newOrderBtn" class="btn-order-primary">
+          <span aria-hidden="true">+</span> New Order
+        </button>
+      </section>
+
+       <!-- 3-Column Order Board -->
+      <section class="order-board" aria-label="Order status columns">
+        <div class="board-column" data-status="todo">
+          <div class="column-rail rail-todo">
+            <div class="column-heading">
+              <h2>To Do</h2>
+              <span class="column-sub">New Tickets</span>
+            </div>
+            <span class="column-count" id="countTodo">0</span>
+          </div>
+          <div class="ticket-lane" id="laneTodo" data-status="todo" aria-label="To Do orders"></div>
+        </div>
+        <div class="board-column" data-status="in-progress">
+          <div class="column-rail rail-grill">
+            <div class="column-heading">
+              <h2>In Progress</h2>
+              <span class="column-sub">On the Grill</span>
+            </div>
+            <span class="column-count" id="countGrill">0</span>
+          </div>
+          <div class="ticket-lane" id="laneGrill" data-status="in-progress" aria-label="In Progress orders"></div>
+        </div>
+        <div class="board-column" data-status="served">
+          <div class="column-rail rail-served">
+            <div class="column-heading">
+              <h2>Served</h2>
+              <span class="column-sub">Ready / Done</span>
+              <div class="column-heading">
+              <h2>Served</h2>
+              <span class="column-sub">Ready / Done</span>
+            </div>
+            <span class="column-count" id="countServed">0</span>
+          </div>
+          <div class="ticket-lane" id="laneServed" data-status="served" aria-label="Served orders"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="kitchen-footer">
+      <p>Saved locally in your browser via <code>localStorage</code>. Drag tickets between rails on desktop or use quick-move buttons on touch devices.</p>
+      <div class="footer-actions">
+        <button type="button" id="resetDemoBtn" class="btn-link">Reset Demo Data</button>
+        <span id="resetConfirmWrap" class="reset-confirm" hidden>
+          <span>Restore 5 sample orders?</span>
+          <button type="button" id="resetConfirmBtn" class="btn-confirm-danger">Yes, reset</button>
+          <button type="button" id="resetCancelBtn" class="btn-link">Cancel</button>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+    <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal-ticket" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="ticket-pin" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag" id="modalTicketNo">NEW TICKET</span>
+          <h2 id="modalTitle" class="modal-title">Fire New Order</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn-close" aria-label="Close order form">&times;</button>
+      </div>
+      <form id="orderForm" class="order-form" novalidate>
+        <div class="form-field">
+          <label for="orderTitleInput">Order Title <span class="req">*</span></label>
+          <input
+            type="text"
+            id="orderTitleInput"
+            maxlength="80"
+            placeholder="e.g., Print QR check-in badges"
+            autocomplete="off"
+          >
+          <p class="field-error" id="titleError" role="alert"></p>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="orderDeadlineInput">Deadline <span class="req">*</span></label>
+            <input type="datetime-local" id="orderDeadlineInput">
+            <p class="field-error" id="deadlineError" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="orderPriorityInput">Priority Stamp <span class="req">*</span></label>
+            <select id="orderPriorityInput">
+              <option value="rush">Rush (Urgent)</option>
+              <option value="normal" selected>Normal</option>
+              <option value="low">Low (Prep)</option>
+            </select>
+            <p class="field-error" id="priorityError" role="alert"></p>
+          </div>
+        </div>
+
+         <div class="form-row">
+          <div class="form-field">
+            <label for="orderChefInput">Assigned Chef <span class="req">*</span></label>
+            <input
+              type="text"
+              id="orderChefInput"
+              list="chefSuggestions"
+              maxlength="32"
+              placeholder="e.g., Aarav"
+              autocomplete="off"
+            >
+            <datalist id="chefSuggestions"></datalist>
+            <p class="field-error" id="chefError" role="alert"></p>
+          </div>
+          <div class="form-field" id="statusFieldWrap">
+            <label for="orderStatusInput">Rail Column</label>
+            <select id="orderStatusInput">
+              <option value="todo">To Do (New Tickets)</option>
+              <option value="in-progress">In Progress (On the Grill)</option>
+              <option value="served">Served (Ready / Done)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-hint">Tip: You can pick a past deadline to preview how overdue orders stand out on the rail.</p>
+        <div class="modal-actions">
+          <button type="button" id="cancelOrderBtn" class="btn-ghost-dark">Cancel</button>
+          <button type="submit" id="saveOrderBtn" class="btn-order-primary">Pin Order to Rail</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Live toast notification for quick feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
