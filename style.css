@@ -1,0 +1,305 @@
+:root {
+  /* Kitchen metal & wall palette */
+  --bg-wall: #1f2224;
+  --bg-wall-mid: #272b2e;
+  --steel-top: #464c52;
+  --steel-mid: #34393e;
+  --steel-dark: #25292d;
+  --steel-border: #555c63;
+
+  /* Ticket paper palette */
+  --paper: #fbf5e6;
+  --paper-shade: #f1e7d0;
+  --paper-edge: #d8cbb0;
+  --paper-dash: #bfb196;
+  --paper-overdue: #fdf0eb;
+  --paper-overdue-shade: #f7dfd6;
+  --paper-served: #eff2ea;
+  --paper-served-shade: #e2e8db;
+
+  /* Ink & diner accent colors */
+  --ink: #221e19;
+  --ink-muted: #5d5549;
+  --ink-light: #efeae0;
+  --ink-light-muted: #c2bbb0;
+  --rush-red: #b52a22;
+  --rush-red-bg: rgba(181, 42, 34, 0.08);
+  --normal-amber: #9e5d06;
+  --normal-amber-bg: rgba(158, 93, 6, 0.09);
+  --prep-green: #246640;
+  --prep-green-bg: rgba(36, 102, 64, 0.09);
+  --brass: #e0ae4d;
+  --brass-dark: #a6761f;
+    /* Typography */
+     --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --shadow-ticket: 0 6px 14px rgba(0, 0, 0, 0.34), 0 2px 4px rgba(0, 0, 0, 0.28);
+  --shadow-ticket-hover: 0 12px 24px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.32);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  background-color: var(--bg-wall);
+
+  /* Subtle brushed stainless texture + warm overhead heat-lamp glow */
+  background-image:
+    radial-gradient(ellipse 90% 420px at 50% -40px, rgba(235, 177, 84, 0.14), transparent 72%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #272b2f 0%, #1d2022 50%, #17191b 100%);
+  background-attachment: fixed;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.kitchen-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 20px 36px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* =========================================================
+   Top Header Rail (Brushed Metal + Rivets)
+   ========================================================= */
+.rail-header {
+  position: relative;
+  padding: 18px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--steel-border);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #4b5258 0%, #34393e 46%, #282c30 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 10px 22px rgba(0, 0, 0, 0.42);
+}
+.rivet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #8e969d, #3c4146 65%, #1d2023);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.rivet-tl { top: 8px; left: 8px; }
+.rivet-tr { top: 8px; right: 8px; }
+.rivet-bl { bottom: 8px; left: 8px; }
+.rivet-br { bottom: 8px; right: 8px; }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.service-bell {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  color: #f8f2e4;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+.brand-bang {
+  color: var(--brass);
+}
+
+.brand-subtitle {
+  margin: 5px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #d6c5a3;
+}
+
+/* =========================================================
+   Event Weather Ticket (Compact Thermal Slip)
+   ========================================================= */
+.weather-ticket {
+  position: relative;
+  width: min(100%, 370px);
+  padding: 12px 14px 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-shade) 100%);
+  color: var(--ink);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--shadow-ticket);
+  transform: rotate(0.9deg);
+  transition: transform 0.18s ease;
+}
+
+.weather-ticket:hover {
+  transform: rotate(0deg);
+}
+.ticket-pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #b8c0c7 0%, #6f777f 65%, #464c52 100%);
+  border: 1px solid #2b2f33;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.weather-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+  border-bottom: 1.5px dashed var(--paper-dash);
+}
+.weather-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+.weather-select {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ede2c9;
+  border: 1px solid #b5a687;
+  border-radius: 3px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.weather-body {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.weather-loading {
+  margin: 4px 0;
+  color: var(--ink-muted);
+}
+.weather-main-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.weather-temp {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.weather-condition {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.weather-rain {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(36, 102, 64, 0.12);
+  color: var(--prep-green);
+}
+.weather-rain.rain-med {
+  background: var(--normal-amber-bg);
+  color: var(--normal-amber);
+}
+
+.weather-rain.rain-high {
+  background: var(--rush-red-bg);
+  color: var(--rush-red);
+}
+.weather-advice {
+  margin: 7px 0 0;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-left: 3px solid var(--prep-green);
+  background: rgba(36, 102, 64, 0.08);
+  color: #1c4e31;
+}
+
+.weather-advice.advice-caution {
+  border-left-color: var(--normal-amber);
+  background: rgba(158, 93, 6, 0.11);
+  color: #714203;
+}
+
+.weather-advice.advice-alert {
+  border-left-color: var(--rush-red);
+  background: rgba(181, 42, 34, 0.11);
+  color: #841b15;
+}
+
+.weather-days {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dotted var(--paper-dash);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
